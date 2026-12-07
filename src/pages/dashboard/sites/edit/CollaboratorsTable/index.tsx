@@ -56,6 +56,26 @@ interface CollaboratorsTableProps {
   site: Site;
 }
 
+// An emailed invite is stored hashed, so its link can't be rebuilt. The copy then points at
+// the finalize page without a token, where the invitee proves the mailbox by SSO or email.
+const getInviteLink = (
+  site: Site,
+  user: { id: string; email?: string | null },
+  inviteToken: string,
+) => {
+  if (!inviteToken.startsWith("sha256:")) {
+    return `${getDirectusUrl()}/sites/${site.id}/join?user_id=${user.id}&token=${inviteToken}`;
+  }
+  const params = new URLSearchParams({
+    site_id: site.id,
+    site_name: site.name || site.repo.split("/")[1] || "",
+    redirect_uri: site.cms_url,
+    email: user.email ?? "",
+    auth_type: site.auth_type,
+  });
+  return `${window.location.origin}/auth/finalize?${params}`;
+};
+
 const CollaboratorsTable: React.FC<CollaboratorsTableProps> = ({ site }) => {
   const user = useCurrentUser();
   const theme = useMantineTheme();
@@ -191,8 +211,9 @@ const CollaboratorsTable: React.FC<CollaboratorsTableProps> = ({ site }) => {
                     size="md"
                     variant="light"
                     onClick={() => {
-                      const joinUrl = `${getDirectusUrl()}/sites/${site.id}/join?user_id=${rowUser.id}&token=${collaborator.invite_token}`;
-                      navigator.clipboard.writeText(joinUrl);
+                      navigator.clipboard.writeText(
+                        getInviteLink(site, rowUser, collaborator.invite_token!),
+                      );
                       notifications.show({
                         message: "Invite link copied to clipboard!",
                       });

@@ -11,7 +11,13 @@ import {
   TextInput,
   Divider,
 } from "@mantine/core";
-import { passwordReset, readMe, updateUser, uploadFiles } from "@directus/sdk";
+import {
+  passwordRequest,
+  passwordReset,
+  readMe,
+  updateUser,
+  uploadFiles,
+} from "@directus/sdk";
 import { usePageContext } from "vike-react/usePageContext";
 
 import InternalLink from "/src/components/core/InternalLink";
@@ -20,17 +26,18 @@ import onlyDiff from "/src/utils/onlyDiff";
 import { TbEdit, TbUpload, TbX, TbLock } from "react-icons/tb";
 import PasswordStrength from "../signup/PasswordStrength";
 import useAsyncForm, { FormWrapper } from "/src/hooks/useAsyncForm";
-import { useCallback, useRef } from "react";
+import { useCallback, useRef, useState } from "react";
 import z from "zod";
-import { getDirectusUrl } from "/src/utils/constants";
+import { getDirectusUrl, getPasswordResetUrl } from "/src/utils/constants";
 import { GoogleIcon } from "/src/components/ui/GoogleIcon";
 import { MicrosoftIcon } from "/src/components/ui/MicrosoftIcon";
 import useFileUrl from "/src/hooks/useFileUrl";
 import { env } from "/src/utils/env";
 
-// If user is here, there 2 possible paths:
+// If user is here, there 3 possible paths:
 // 1. set a password using the token, login, then go to cms
 // 2. do a SSO login, which is set to send to /auth/sso-callback with a redirect param, which goes to cms
+// 3. no token (link copied from the dashboard): request a set-password email
 // In both cases, this is just to "setup" the account, then user will initiate PKCE from CMS for final login.
 
 const schema = z.object({
@@ -50,6 +57,50 @@ const errorPage = (msg: string) => (
   </Stack>
 );
 
+const PasswordByEmail: React.FC<{ email: string; cmsUrl: string }> = ({
+  email,
+  cmsUrl,
+}) => {
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "error">(
+    "idle",
+  );
+  const send = async () => {
+    setState("sending");
+    try {
+      await directus.request(passwordRequest(email, getPasswordResetUrl()));
+      setState("sent");
+    } catch {
+      setState("error");
+    }
+  };
+  return (
+    <Stack>
+      {state === "sent" ? (
+        <Text ta="center">
+          Check {email} for a link to set your password.
+        </Text>
+      ) : (
+        <Button
+          fullWidth
+          leftSection={<TbLock size={16} />}
+          loading={state === "sending"}
+          onClick={send}
+        >
+          Email me a link to set my password
+        </Button>
+      )}
+      {state === "error" && (
+        <Text ta="center" c="red" size="sm">
+          Could not send the email. Please try again later.
+        </Text>
+      )}
+      <Anchor ta="center" size="sm" href={cmsUrl}>
+        Already have a password? Go to the CMS
+      </Anchor>
+    </Stack>
+  );
+};
+
 const FinalizePage: React.FC = () => {
   const { urlParsed } = usePageContext();
 
@@ -67,9 +118,6 @@ const FinalizePage: React.FC = () => {
     auth_type,
   } = urlParsed.search;
 
-  if (!token) {
-    return errorPage("Token missing from URL");
-  }
   if (!site_id) {
     return errorPage("Missing site_id in URL");
   }
@@ -196,6 +244,9 @@ const FinalizePage: React.FC = () => {
                   </Stack>
                 )}
             </Stack>
+            {!token ? (
+              <PasswordByEmail email={email ?? ""} cmsUrl={redirect_uri} />
+            ) : (
             <Stack>
               <Group gap="md">
                 <Stack align="center" gap="xs" py="sm">
@@ -282,6 +333,7 @@ const FinalizePage: React.FC = () => {
                 </Button>
               </Group>
             </Stack>
+            )}
           </Stack>
         </FormWrapper>
       </Paper>
