@@ -23,6 +23,7 @@ import { usePageContext } from "vike-react/usePageContext";
 import InternalLink from "/src/components/core/InternalLink";
 import directus from "/src/utils/directus";
 import onlyDiff from "/src/utils/onlyDiff";
+import isHttpUrl from "/src/utils/isHttpUrl";
 import { TbEdit, TbUpload, TbX, TbLock } from "react-icons/tb";
 import PasswordStrength from "../signup/PasswordStrength";
 import useAsyncForm, { FormWrapper } from "/src/hooks/useAsyncForm";
@@ -181,6 +182,9 @@ const FinalizePage: React.FC = () => {
           }),
         ),
       );
+      if (!isHttpUrl(redirect_uri)) {
+        throw new Error("Invalid redirect_uri");
+      }
       window.location.href = redirect_uri;
     },
   });
