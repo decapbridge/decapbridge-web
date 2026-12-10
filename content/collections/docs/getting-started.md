@@ -13,7 +13,7 @@ First time using _Decap CMS_? Keep in mind you should also have a look at the [D
 
 ## Register your first site
 
-If you haven't already, as a site owner, [create an account](/auth/signup) to get started. The profile picture, first and last names are all optional. They will be used in the CMS and if you configure it so, when you commit changes to your repository.
+If you haven't already, as a site owner, [create an account](/auth/signup) to get started. The first and last names are optional, and you can add a profile picture later. They will be used in the CMS and if you configure it so, when you commit changes to your repository.
 
 In the dashboard, you will be able to add and manage many different Decap CMS sites under the same account.
 

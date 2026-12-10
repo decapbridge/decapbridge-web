@@ -9,7 +9,6 @@ import { useQueryClient } from "@tanstack/react-query";
 import navigate from "/src/utils/navigate";
 import isHttpUrl from "/src/utils/isHttpUrl";
 import useMaybeUser from "/src/hooks/useMaybeUser";
-import { goToCheckout, StripePriceKey } from "/src/utils/stripe";
 
 const SsoCallbackPage: React.FC = () => {
   const { urlParsed } = usePageContext();
@@ -46,13 +45,7 @@ const SsoCallbackPage: React.FC = () => {
           }
           window.location.href = urlParsed.search["redirect_uri"];
         } else {
-          const pendingPlan = localStorage.getItem("pendingPlan");
-          if (pendingPlan) {
-            localStorage.removeItem("pendingPlan");
-            await goToCheckout(pendingPlan as StripePriceKey);
-          } else {
-            await navigate(defaultLoginRedirect);
-          }
+          await navigate(defaultLoginRedirect);
         }
       }
     };

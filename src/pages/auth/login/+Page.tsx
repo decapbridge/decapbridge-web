@@ -19,6 +19,9 @@ import useAsyncForm, { FormWrapper } from "/src/hooks/useAsyncForm";
 import { useQueryClient } from "@tanstack/react-query";
 import usePkceAuth from "/src/hooks/usePkceAuth";
 import directus from "/src/utils/directus";
+import { getDirectusUrl } from "/src/utils/constants";
+import { notifications } from "@mantine/notifications";
+import { useEffect } from "react";
 import z from "zod";
 import { MicrosoftIcon } from "/src/components/ui/MicrosoftIcon";
 import { GoogleIcon } from "/src/components/ui/GoogleIcon";
@@ -47,13 +50,31 @@ const LoginPage: React.FC = () => {
       password: "",
     },
     action: async ({ email, password }) => {
-      await directus.login({ email, password }, { mode: "json" });
+      await directus.login({ email, password }, { mode: "json" }).catch(() => {
+        throw new Error("Wrong email or password, or your email is not verified yet.");
+      });
       await queryClient.invalidateQueries({
         queryKey: ["user"],
         refetchType: "all",
       });
     },
   });
+
+  // Links in signup verification emails land here. Plain fetch: Directus rejects
+  // any request that carries a stale session token, public routes included.
+  useEffect(() => {
+    const token = urlParsed.search["token"];
+    if (!token) return;
+    fetch(`${getDirectusUrl()}/users/register/verify-email?token=${token}`)
+      .then((response) => response.ok, () => false)
+      .then((verified) =>
+        notifications.show(
+          verified
+            ? { color: "green", message: "Email verified, you can log in." }
+            : { color: "red", message: "This link is invalid or already used. Try logging in." },
+        ),
+      );
+  }, []);
 
   return (
     <Stack m="auto" maw={420} gap={0}>

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { AppShell, Box, Button, Divider, Stack } from "@mantine/core";
 import { usePageContext } from "vike-react/usePageContext";
 
@@ -28,6 +28,8 @@ import useMaybeUser from "/src/hooks/useMaybeUser";
 import AuthenticatedLayout from "/src/components/layouts/AuthenticatedLayout";
 import useAuthActions from "/src/hooks/useAuthActions";
 import { env } from "/src/utils/env";
+import isProUser from "/src/utils/isProUser";
+import { goToCheckout, type StripePriceKey } from "/src/utils/stripe";
 
 interface DashboardLayoutProps {
   children: ReactNode;
@@ -45,6 +47,15 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
     "/dashboard/activity",
     "/dashboard/settings",
   );
+  // The signup page stores the plan picked on the pricing table.
+  useEffect(() => {
+    const pendingPlan = localStorage.getItem("pendingPlan");
+    if (!user || !pendingPlan) return;
+    localStorage.removeItem("pendingPlan");
+    if (!isProUser(user)) {
+      goToCheckout(pendingPlan as StripePriceKey);
+    }
+  }, [user]);
   return (
     <AuthenticatedLayout>
       <AppShell

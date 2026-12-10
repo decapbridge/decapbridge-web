@@ -1,4 +1,4 @@
-import { createUser } from "@directus/sdk";
+import { registerUser, serverInfo } from "@directus/sdk";
 import { useQueryClient } from "@tanstack/react-query";
 import { notifications } from "@mantine/notifications";
 
@@ -6,7 +6,6 @@ import directus from "/src/utils/directus";
 import navigate from "/src/utils/navigate";
 import useGlobalData from "./useGlobalData";
 import { useCallback } from "react";
-import { goToCheckout, StripePriceKey } from "../utils/stripe";
 
 export const defaultLoginRedirect = "/dashboard/sites";
 
@@ -15,27 +14,36 @@ interface SignupParams {
   last_name: string;
   email: string;
   password: string;
-  avatar?: any;
 }
 
 const useAuthActions = () => {
   const { misc } = useGlobalData();
   const queryClient = useQueryClient();
+  // Resolves to true when the account still needs its email verified.
   const signup = useCallback(
-    async (params: SignupParams) => {
-      await directus.request(createUser(params));
-      await directus.login({ email: params.email, password: params.password }, { mode: "json" });
+    async ({ first_name, last_name, email, password }: SignupParams) => {
+      const { project } = await directus.request(serverInfo());
+      const verifyEmail = Boolean(project?.public_registration_verify_email);
+      await directus.request(
+        registerUser(email, password, {
+          first_name: first_name || undefined,
+          last_name: last_name || undefined,
+          verification_url: verifyEmail ? `${window.location.origin}/auth/login` : undefined,
+        }),
+      );
+      if (verifyEmail) {
+        return true;
+      }
+      // Registering a taken address succeeds silently; only the login fails.
+      await directus.login({ email, password }, { mode: "json" }).catch(() => {
+        throw new Error("This email is already used.");
+      });
       await queryClient.invalidateQueries({
         queryKey: ["user"],
         refetchType: "all",
       });
-      const pendingPlan = localStorage.getItem("pendingPlan");
-      if (pendingPlan) {
-        localStorage.removeItem("pendingPlan");
-        await goToCheckout(pendingPlan as StripePriceKey);
-      } else {
-        await navigate("/dashboard/sites");
-      }
+      await navigate(defaultLoginRedirect);
+      return false;
     },
     []
   );
