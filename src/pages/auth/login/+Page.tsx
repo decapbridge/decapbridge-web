@@ -51,7 +51,7 @@ const LoginPage: React.FC = () => {
     },
     action: async ({ email, password }) => {
       await directus.login({ email, password }, { mode: "json" }).catch(() => {
-        throw new Error("Wrong email or password, or your email is not verified yet.");
+        throw new Error("Wrong password or unverified email.");
       });
       await queryClient.invalidateQueries({
         queryKey: ["user"],
