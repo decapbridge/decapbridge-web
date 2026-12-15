@@ -113,6 +113,8 @@ SSO is handled by Directus's built-in OpenID Connect support. To enable it, regi
 
 See the [Directus SSO configuration docs](https://directus.io/docs/configuration/auth-sso) for the full reference.
 
+In the web container, set `VITE_DECAPBRIDGE_AUTH_PROVIDERS` to the same providers (e.g. `google`) to show their login buttons.
+
 To enable both at the same time, set `AUTH_PROVIDERS=google,microsoft` in the api and include env vars for both. Then in the web container, set `VITE_DECAPBRIDGE_AUTH_PROVIDERS="google,microsoft"`.
 
 **Google**
@@ -121,11 +123,8 @@ Create an OAuth 2.0 client in the [Google Cloud Console](https://console.cloud.g
 
 ```env
 AUTH_PROVIDERS=google
-AUTH_GOOGLE_DRIVER=openid
 AUTH_GOOGLE_CLIENT_ID=your-google-client-id
 AUTH_GOOGLE_CLIENT_SECRET=your-google-client-secret
-AUTH_GOOGLE_ISSUER_URL=https://accounts.google.com
-AUTH_GOOGLE_IDENTIFIER_KEY=email
 ```
 
 **Microsoft**
@@ -134,11 +133,9 @@ Register an app in the [Azure Portal](https://portal.azure.com/) and set the red
 
 ```env
 AUTH_PROVIDERS=microsoft
-AUTH_MICROSOFT_DRIVER=openid
 AUTH_MICROSOFT_CLIENT_ID=your-microsoft-client-id
 AUTH_MICROSOFT_CLIENT_SECRET=your-microsoft-client-secret
 AUTH_MICROSOFT_ISSUER_URL=https://login.microsoftonline.com/your-tenant-id/v2.0/.well-known/openid-configuration
-AUTH_MICROSOFT_IDENTIFIER_KEY=email
 ```
 
 #### Customization
@@ -185,7 +182,7 @@ For more details, see [decapbridge/decapbridge-self-hosted-examples](https://git
 - Add resource > "Docker image" (from any registry)
 - Use `ghcr.io/decapbridge/decapbridge-gateway:latest`
 - Setup Domain with port, example: `https://gateway.mycompany.com:8081`, save
-- Add env variables: `PORT=8081` and `GITGATEWAY_JWT_SECRET` set to a secure key (e.g. `openssl rand -hex 32`), save this value for later
+- Add env variables: `PORT=8081` and `GITGATEWAY_JWT_SECRET` set to a secure key (e.g. `openssl rand -hex 16`), save this value for later
 - Deploy container
 
 #### API container
@@ -202,7 +199,7 @@ For more details, see [decapbridge/decapbridge-self-hosted-examples](https://git
 - Add resource > "Docker image" (from any registry)
 - Use `ghcr.io/decapbridge/decapbridge-web:latest`
 - Configure domain with port, example: `https://login.mycompany.com:8080`, save
-- Add env variables (see example [here](https://github.com/decapbridge/decapbridge-self-hosted-examples/blob/main/docker-compose-production.yml#L4-L13))
+- Add env variables (see example [here](https://github.com/decapbridge/decapbridge-self-hosted-examples/blob/main/docker-compose-production.yml#L5-L12))
 - Deploy container
 
 ### Portainer
@@ -223,7 +220,7 @@ For more details, see [decapbridge/decapbridge-self-hosted-examples](https://git
 - Containers > Add container
 - Image: `ghcr.io/decapbridge/decapbridge-gateway:latest`
 - Publish port `8081`
-- Add env variables: `PORT=8081` and `GITGATEWAY_JWT_SECRET` set to a secure key (e.g. `openssl rand -hex 32`), save this value for later
+- Add env variables: `PORT=8081` and `GITGATEWAY_JWT_SECRET` set to a secure key (e.g. `openssl rand -hex 16`), save this value for later
 - Deploy the container
 
 #### API container
@@ -240,7 +237,7 @@ For more details, see [decapbridge/decapbridge-self-hosted-examples](https://git
 - Containers > Add container
 - Image: `ghcr.io/decapbridge/decapbridge-web:latest`
 - Publish port `8080`
-- Add env variables (see example [here](https://github.com/decapbridge/decapbridge-self-hosted-examples/blob/main/docker-compose-production.yml#L4-L13))
+- Add env variables (see example [here](https://github.com/decapbridge/decapbridge-self-hosted-examples/blob/main/docker-compose-production.yml#L5-L12))
 - Deploy the container
 
 **Note:** You will need a reverse proxy (e.g. Nginx Proxy Manager, Traefik, or Caddy) in front of these containers to handle SSL and route your subdomains to the correct ports.
