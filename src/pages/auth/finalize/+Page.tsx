@@ -35,11 +35,11 @@ import { MicrosoftIcon } from "/src/components/ui/MicrosoftIcon";
 import useFileUrl from "/src/hooks/useFileUrl";
 import { env } from "/src/utils/env";
 
-// If user is here, there 3 possible paths:
-// 1. set a password using the token, login, then go to cms
-// 2. do a SSO login, which is set to send to /auth/sso-callback with a redirect param, which goes to cms
+// Three ways through this page:
+// 1. token: set a password, log in, go to the CMS
+// 2. SSO: back through /auth/sso-callback, then the CMS
 // 3. no token (link copied from the dashboard): request a set-password email
-// In both cases, this is just to "setup" the account, then user will initiate PKCE from CMS for final login.
+// The page only sets the account up; the CMS then starts its own PKCE login.
 
 const schema = z.object({
   avatar: z.string().or(z.any()).nullable(),

@@ -62,10 +62,6 @@ export function HeroBullets() {
               <b>Simple user management</b> - Invite or kick out collaborators
               from your site with an intuitive interface.
             </List.Item>
-            {/* <List.Item>
-              <b>Ready in a minute</b> - Get your editors to start contributing
-              in the CMS today.
-            </List.Item> */}
           </List>
           <Group mt="1.75rem" gap="xs" align="center">
             <Button

@@ -16,7 +16,7 @@ const useDirectusRequest = <Output>(
     queryKey: [key.path.split('/')[2], key.path, key.params],
     queryFn: () => directus.request(request),
 
-    // keep "cache" across different queries in the same hook. Useful for pagination.
+    // The previous page stays on screen while the next one loads.
     placeholderData: keepPreviousData,
   });
 

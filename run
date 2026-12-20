@@ -80,8 +80,6 @@ docker_run() {
 }
 
 
-# Meta
-# ===============
 dirname="$(basename "$(pwd)")"
 tab=$(printf '\t')
 
@@ -121,5 +119,4 @@ if [ -z "$command" ]; then
   exit 1
 fi
 
-# Run commands
 $command

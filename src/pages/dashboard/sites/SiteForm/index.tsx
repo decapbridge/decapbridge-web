@@ -114,7 +114,6 @@ const SiteForm: React.FC<SiteFormProps> = ({ initialValues }) => {
 
       if (!values.access_token.startsWith("encrypted_")) {
         if (values.git_provider === "github") {
-          // Validate the access token
           const tokenValidationResponse = await fetch(
             "https://api.github.com/user",
             {
@@ -126,7 +125,6 @@ const SiteForm: React.FC<SiteFormProps> = ({ initialValues }) => {
           if (!tokenValidationResponse.ok) {
             throw { errors: [new Error(accessTokenError)] };
           }
-          // Validate the repository
           const repoValidationResponse = await fetch(
             `https://api.github.com/repos/${values.repo}`,
             {
@@ -139,7 +137,6 @@ const SiteForm: React.FC<SiteFormProps> = ({ initialValues }) => {
             throw { errors: [new Error(repoError)] };
           }
         } else if (values.git_provider === "gitlab") {
-          // Validate the access token
           const tokenValidationResponse = await fetch(
             "https://gitlab.com/api/v4/user",
             {
@@ -151,7 +148,6 @@ const SiteForm: React.FC<SiteFormProps> = ({ initialValues }) => {
           if (!tokenValidationResponse.ok) {
             throw { errors: [new Error(accessTokenError)] };
           }
-          // Validate the repository
           const repoValidationResponse = await fetch(
             `https://gitlab.com/api/v4/projects/${encodeURIComponent(
               values.repo,

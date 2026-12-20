@@ -1,5 +1,5 @@
 .layout {
-  /* Footer improvements part 1 */
+  /* Sticky footer: the main content takes the spare height. */
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -7,7 +7,6 @@
 }
 
 .main-content {
-  /* Footer improvements part 2 */
   flex: 1;
   min-height: auto !important;
 

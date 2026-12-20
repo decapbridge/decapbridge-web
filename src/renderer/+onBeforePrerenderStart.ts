@@ -4,7 +4,6 @@ import { CollectionKeys, readAll } from "/src/cms/collection-loader.server";
 
 let ran = false;
 
-// Register all URLs
 const onBeforePrerenderStart: OnBeforePrerenderStartSync =
   (): ReturnType<OnBeforePrerenderStartSync> => {
     if (!ran) {

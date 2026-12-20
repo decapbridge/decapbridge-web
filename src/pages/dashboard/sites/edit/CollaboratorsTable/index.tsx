@@ -111,15 +111,6 @@ const CollaboratorsTable: React.FC<CollaboratorsTableProps> = ({ site }) => {
     },
   });
 
-  // const [selection, setSelection] = useState(['1']);
-
-  // const toggleRow = (id: string) =>
-  //   setSelection((current) =>
-  //     current.includes(id) ? current.filter((user) => user !== id) : [...current, id]
-  //   );
-  // const toggleAll = () =>
-  //   setSelection((current) => (current.length === collaborators.length ? [] : collaborators.map((user) => user.id)));
-
   const allUsers = [
     site.user_created,
     ...site.collaborators.map((c) => c.directus_users_id),
@@ -327,13 +318,6 @@ const CollaboratorsTable: React.FC<CollaboratorsTableProps> = ({ site }) => {
           <Table miw={800} verticalSpacing="sm">
             <Table.Thead>
               <Table.Tr>
-                {/* <Table.Th style={{ width: rem(40) }}>
-              <Checkbox
-                onChange={toggleAll}
-                checked={selection.length === collaborators.length}
-                indeterminate={selection.length > 0 && selection.length !== collaborators.length}
-              />
-            </Table.Th> */}
                 <Table.Th>Full name</Table.Th>
                 <Table.Th>Email</Table.Th>
                 <Table.Th>Login</Table.Th>

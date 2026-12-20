@@ -1,10 +1,7 @@
 import { Button } from "@mantine/core";
 import styles from "./skip-to-content.module.css";
 
-/**
- * Skip to the page's main content
- * https://a11yproject.com/posts/skip-nav-links/
- */
+// https://a11yproject.com/posts/skip-nav-links/
 
 interface Props {
   id: string;

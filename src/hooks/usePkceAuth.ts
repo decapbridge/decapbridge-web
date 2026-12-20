@@ -9,7 +9,6 @@ import isCmsAddress from "../utils/isCmsAddress";
 import { defaultLoginRedirect } from "./useAuthActions";
 import useMaybeUser from "./useMaybeUser";
 
-// This is specifically for login page
 const usePkceAuth = () => {
   const { urlParsed } = usePageContext();
 

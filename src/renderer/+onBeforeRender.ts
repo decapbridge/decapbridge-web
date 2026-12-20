@@ -8,7 +8,6 @@ import { ParsedCollectionMeta } from "/src/utils/types";
 const getGlobalData = () => {
   const settings = readAllSettings();
   return {
-    // Settings
     ...settings,
 
     pagesMeta: {
@@ -26,7 +25,6 @@ const getGlobalData = () => {
 
 export type GlobalData = ReturnType<typeof getGlobalData>;
 
-// Load global data
 const onBeforeRender: OnBeforeRenderSync =
   (): ReturnType<OnBeforeRenderSync> => {
     return {

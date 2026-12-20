@@ -7,7 +7,7 @@ import useMaybeUser from "/src/hooks/useMaybeUser";
 const HeaderUserArea: React.FC = () => {
   const { user } = useMaybeUser();
 
-  // Loading
+  // undefined while the session loads, null when logged out.
   if (user === undefined) {
     return (
       <Group>
@@ -16,7 +16,6 @@ const HeaderUserArea: React.FC = () => {
     );
   }
 
-  // Logged in
   if (user) {
     return (
       <Group>
@@ -37,7 +36,6 @@ const HeaderUserArea: React.FC = () => {
     );
   }
 
-  // Logged out
   return (
     <Group gap="sm">
       <Button

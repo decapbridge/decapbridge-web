@@ -28,7 +28,6 @@ const StripeButton: React.FC<{
 }> = ({ priceKey, planName }) => {
   const { user } = useMaybeUser();
   const [loading, setLoading] = useState(false);
-  // const isCurrentPlan = user?.stripe_price_key === priceKey;
 
   const handleCheckout = async () => {
     try {
@@ -60,8 +59,6 @@ const StripeButton: React.FC<{
       <Button
         fullWidth
         variant="filled"
-        // variant={priceKey === "lifetime" ? "gradient" : "filled"}
-        // gradient={{ from: "#ff0080", to: "#683bab", deg: 160 }}
         component={InternalLink}
         href={`/auth/signup?plan=${priceKey}`}
       >

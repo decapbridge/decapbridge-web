@@ -21,15 +21,11 @@ import activity from "/content/pages/dashboard/activity.json";
 import billing from "/content/pages/dashboard/billing.json";
 import userSettings from "/content/pages/dashboard/settings.json";
 
-// Settings
-// ===========================
 export const settings = {
   site,
   misc,
 } satisfies SettingsCmsSchema;
 
-// Pages
-// ===========================
 export const pages = {
   index,
   contact,
@@ -47,8 +43,6 @@ export const pages = {
   "dashboard/settings": userSettings,
 } satisfies PagesCmsSchema;
 
-// Collections
-// ===========================
 export const collections = {
   "legal": baseCollectionSchema,
   "docs": baseCollectionSchema,

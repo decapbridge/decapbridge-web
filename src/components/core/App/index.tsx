@@ -42,8 +42,7 @@ const App: Config["Wrapper"] = ({ children }) => {
 
   let pageContent: React.ReactElement | undefined;
 
-  // Build theme in state so we can force a refresh after hydration
-  // to pick up runtime env values from window.__ENV__
+  // In state: the runtime env values in window.__ENV__ only exist after hydration.
   const [theme, setTheme] = useState(buildTheme);
   useLayoutEffect(() => {
     setTheme(buildTheme());
