@@ -6,6 +6,7 @@ import {
   Anchor,
   Button,
   Divider,
+  Paper,
   PasswordInput,
   TextInput,
 } from "@mantine/core";
@@ -18,6 +19,7 @@ import { TbAt, TbLock } from "react-icons/tb";
 import useAsyncForm, { FormWrapper } from "/src/hooks/useAsyncForm";
 import { useQueryClient } from "@tanstack/react-query";
 import usePkceAuth from "/src/hooks/usePkceAuth";
+import { defaultLoginRedirect } from "/src/hooks/useAuthActions";
 import directus from "/src/utils/directus";
 import { getDirectusUrl } from "/src/utils/constants";
 import { notifications } from "@mantine/notifications";
@@ -39,7 +41,8 @@ const LoginPage: React.FC = () => {
 
   const queryClient = useQueryClient();
 
-  const { isPkceFlow, getSsoRedirectUrl } = usePkceAuth();
+  const { isPkceFlow, getSsoRedirectUrl, unknownAddress, confirmAddress } =
+    usePkceAuth();
 
   const form = useAsyncForm({
     allowMultipleSubmissions: true,
@@ -75,6 +78,40 @@ const LoginPage: React.FC = () => {
         ),
       );
   }, []);
+
+  if (unknownAddress) {
+    return (
+      <Paper m="auto" maw={420} withBorder shadow="md" p="xl" radius="lg">
+        <Stack>
+          <Title ta="center" order={4}>
+            Sign into {unknownAddress.siteName}?
+          </Title>
+          <Text style={{ overflowWrap: "anywhere" }}>
+            This site's registered address is{" "}
+            <b>{unknownAddress.cmsUrl}</b>. You are signing in from{" "}
+            <b>{unknownAddress.host}</b>.
+          </Text>
+          <Text>
+            Continue only if you opened the CMS at that address yourself.
+          </Text>
+          <Group grow>
+            <Button
+              variant="default"
+              component={InternalLink}
+              href={defaultLoginRedirect}
+            >
+              Cancel
+            </Button>
+            <Button onClick={confirmAddress}>Continue</Button>
+          </Group>
+          <Text c="dimmed" size="sm">
+            Site owner? Update the CMS URL in your site settings to skip this
+            step.
+          </Text>
+        </Stack>
+      </Paper>
+    );
+  }
 
   return (
     <Stack m="auto" maw={420} gap={0}>
