@@ -17,5 +17,5 @@
   "reset_password_success_message": "A reset password link was sent to your email address.",
   "delete_account_button": "Delete your account",
   "delete_account_heading": "Delete account",
-  "delete_account_sub_heading": "Once you delete your account, there is no going back. Please be certain."
+  "delete_account_sub_heading": "This permanently deletes your account and profile picture, the sites you own, and their collaborators' access. Any paid subscription is cancelled immediately, without a refund. To keep a site running, transfer its ownership first. There is no going back."
 }
